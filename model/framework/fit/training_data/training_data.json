@@ -1,0 +1,38 @@
+{
+  "eos_id": "eos2sbn",
+  "slug": "cc-signaturizer-3d-a",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The values it learned are predictions of other models (type III signatures), not measurements. The files online are from July and August 2026, newer than this model, so they may differ from the ones used.",
+  "licence_note": "The Chemical Checker gives no licence for its data, hence NOASSERTION. It combines many sources, some with non-commercial terms, such as DrugBank.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chemical-checker-sign3-a",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "Chemical Checker type III signatures, spaces A1 to A5 (chemistry)",
+      "n_compounds": 1000000,
+      "label_type": "continuous",
+      "label_rule": "Chemical Checker type III signature, 128 values per space",
+      "label_origin": "predicted",
+      "reason_code": "public_dataset",
+      "reason": "Public files, five of 0.9 GB each, so they are linked.",
+      "dataset_url": "https://chemicalchecker.org/downloads/signature3",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Paper (PMC11186078): Uni-Mol fine-tuned on one 3D conformer per molecule to reproduce the 128 values of each signature, for about 1 million molecules. The download page lists A1_sign3.h5 to A5_sign3.h5 (checked 2026-12-24).",
+      "confidence": "medium",
+      "note": "The files list molecules by InChIKey, without SMILES, and now hold more molecules than the model saw. The conformers were not published. The name of the authors' weights suggests that 95% of the molecules trained the model. The starting Uni-Mol weights have their own pretraining data, see eos39co. The files online are newer than the model."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
